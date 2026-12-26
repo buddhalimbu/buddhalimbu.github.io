@@ -1,10 +1,10 @@
 /* The 3D phone. app.js calls SCENES.studio.update(...) on every frame. */
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,t)=>a+(b-a)*t,ease=t=>t*t*t*(t*(t*6-15)+10);
 const SCENES=(()=>{
-if(!window.THREE)return null;
+if(!window.THREE)return null;const SCENES0={pr:2};
 const T=THREE,cv=document.getElementById('gl');let R;try{R=new T.WebGLRenderer({canvas:cv,alpha:true,antialias:true,powerPreference:'high-performance'})}catch{return null}
 R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.05;
-let W=1,H=1;const size=()=>{W=cv.clientWidth||innerWidth;H=cv.clientHeight||innerHeight-66;R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.setSize(W,H,false);all.forEach(s=>{s.cam.aspect=W/H;s.fit?.();s.cam.updateProjectionMatrix()})};
+let W=1,H=1;const size=()=>{W=cv.clientWidth||innerWidth;H=cv.clientHeight||innerHeight-66;R.setPixelRatio(Math.min(devicePixelRatio||1,SCENES0.pr));R.setSize(W,H,false);all.forEach(s=>{s.cam.aspect=W/H;s.fit?.();s.cam.updateProjectionMatrix()})};
 const all=[],texs={},TL=new T.TextureLoader;
 const tex=(u,cb)=>{if(texs[u]){cb?.(texs[u]);return texs[u]}const t=TL.load(u,()=>cb?.(t));t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return texs[u]=t};
 const canvasTex=(w,h,f)=>{const c=document.createElement('canvas');c.width=w;c.height=h;f(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t};
@@ -120,4 +120,4 @@ const BL=(()=>{const s=new T.Scene,cam=new T.OrthographicCamera(-1,1,1,-1,-900,9
   all2.forEach(b=>{b.va+=-Math.sin(b.a)*(b.link?9:0)*dt;b.va*=1-1.800*dt;b.a+=b.va*dt;b.z.t=b.down?.9:b.over?1.110:1;b.z.step(dt);b.m.position.set(b.x,b.y,b.link?20:0);b.m.scale.setScalar(b.r*b.z.v);b.m.rotation.set(0,0,b.a)});
   boxed(s,cam,r);return o.items.map(b=>[r.left+b.x-b.r,r.top+h-b.y-b.r,b.r*2,b.r*2])};
  return o})();
-return{studio:A,keys:KB,hills:HL,balls:BL,size,setApps,R}})();
+return{lite:SCENES0,studio:A,keys:KB,hills:HL,balls:BL,size,setApps,R}})();
