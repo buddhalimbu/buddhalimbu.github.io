@@ -1,7 +1,8 @@
 /* The words, apps and posts. The live version comes from the database; seed.js is the copy shown first. */
 const $=(q,e=document)=>e.querySelector(q),$$=(q,e=document)=>[...e.querySelectorAll(q)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* full motion for everyone; a visitor can choose less in the menu. If the phone asks for less motion, only the drifting background stays still. */
+const calm=(()=>{try{return JSON.parse(localStorage.getItem('bl-theme-1'))?.still===1}catch{return false}})(),soft=matchMedia('(prefers-reduced-motion:reduce)').matches;document.documentElement.classList.toggle('calm',calm);document.documentElement.classList.toggle('soft',soft&&!calm);
 /* seven shades each, dark to light. "sky" is the owner's own palette and can be edited in the dashboard */
 const THEMES=[['sky','Sky',null],['sunset','Sunset',['#2B0F1F','#5A1E36','#933349','#C24D45','#F0915C','#F9C596','#FDEBDD']],['forest','Forest',['#08231C','#10443A','#1A6A56','#22805F','#6CC3A0','#B0E2CB','#E6F6EE']],['violet','Violet',['#170F33','#32226B','#4F37A0','#6F55CF','#A491EA','#CFC4F7','#EFEBFD']],['rose','Rose',['#2E0A1C','#5E1638','#932655','#C23F72','#EC88AC','#F7BDD1','#FDEAF1']],['gold','Marigold',['#2A1A04','#573608','#7F4E09','#9C610B','#EDB142','#F8D58C','#FDF2DA']],['snow','Snow',['#101214','#2A2E33','#4A5058','#646C76','#A5ADB7','#D0D5DB','#F1F3F5']]];
 const STYLES={bs:['Blog section',[['posters','Posters','cols'],['cards','Cards','deck']]],ts:['Terminal',[['win','Desk','win'],['full','Portrait','user'],['isl','Island','pill']]],ps:['Blog post',[['cinema','Cinema','film'],['story','Story','story'],['simple','Simple','text2']]],fs:['Footer',[['hills','Mountains','flag'],['balls','Bubbles','ball'],['keys','Keyboard','keyb']]]};

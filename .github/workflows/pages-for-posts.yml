@@ -1,0 +1,28 @@
+# Once an hour: gives every new post and app its own page with search and share tags.
+name: Pages for posts
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+concurrency: pages-for-posts
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - run: node tools/pull.mjs
+      - run: node tools/build.mjs
+      - name: Save when something changed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A
+          git diff --cached --quiet && exit 0
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -m "Update pages for posts and apps"
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

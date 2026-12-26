@@ -28,7 +28,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400&family=Mukta:wght@400;500;600&display=swap">
 <style>
 /* Sky palette from the owner's picture, dark to light */
-:root{--c1:#04202E;--c2:#0A3C55;--c3:#0F5E83;--c4:#1786B4;--c5:#4FB3DA;--c6:#98D5EE;--c7:#E1F2FA;--bar:0px;--vh:calc(100svh - var(--bar));--sp:linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.03,1.07,1.09,1.1 24.3%,1.1,1.09 29.9%,1.05 34%,1.02 39.6%,1 43%,.99 51%,.99 57%,1 70%,1)}
+:root{--c1:#04202E;--c2:#0A3C55;--c3:#0F5E83;--c4:#1786B4;--c5:#4FB3DA;--c6:#98D5EE;--c7:#E1F2FA;--bar:0px;--vh:calc(100svh - var(--bar));--sp:cubic-bezier(.3,1.45,.5,1)}
+@supports(transition-timing-function:linear(0,1)){:root{--sp:linear(0,.009,.035 2.1%,.141,.281 6.7%,.723 12.9%,.938 16.7%,1.03,1.07,1.09,1.1 24.3%,1.1,1.09 29.9%,1.05 34%,1.02 39.6%,1 43%,.99 51%,.99 57%,1 70%,1)}}
 :root{--pg:var(--c7);--tx:var(--c1);--sf:#fff;--h1:var(--c5);--h2:var(--c6);--h3:var(--c7);--mu:var(--c2);--ln:var(--c6);--ac:var(--c3)}
 .dk{--pg:var(--c1);--tx:var(--c7);--sf:var(--c2);--h1:var(--c1);--h2:var(--c2);--h3:var(--c3);--mu:var(--c6);--ln:var(--c3);--ac:var(--c5);color-scheme:dark}
 #admin,#pick{--pg:var(--c7);--tx:var(--c1);--sf:#fff;--mu:var(--c2);--ln:var(--c6);--ac:var(--c3);--h2:var(--c6);--h3:var(--c7);color:var(--c1);color-scheme:light}
@@ -46,7 +47,7 @@ main,#end{position:relative;overflow-x:clip}.w{max-width:1240px;margin:auto;padd
 .cov{overflow:hidden;position:relative;aspect-ratio:16/10;border-radius:22px}.cov.no{display:grid;place-items:center;color:#98d5ee}.cov.no .i{width:22%;height:auto;stroke-width:1.300}.cov>img.im{width:100%;height:100%;object-fit:cover;object-position:50% 18%;transition:transform .9s cubic-bezier(.2,.9,.2,1)}.cov .sh{position:absolute;width:44%;left:28%;top:12%;height:auto;border-radius:9%/4.5%;box-shadow:0 0 0 5px var(--c1),0 24px 40px #04202e66;transition:transform .7s cubic-bezier(.2,.9,.2,1)}a:hover>.cov .sh{transform:translateY(-7%) scale(1.04)}a:hover>.cov .im{transform:scale(1.05)}
 .ico{display:grid;place-items:center;border-radius:24%;color:#fff;flex:none;overflow:hidden}.ico .i{width:56%;height:56%}.ico img{width:100%;height:100%;object-fit:cover}
 ::view-transition-group(cover),::view-transition-group(ttl){animation-duration:.6s;animation-timing-function:cubic-bezier(.3,.9,.2,1)}::view-transition-group(island){z-index:9}html.sw::view-transition-old(root){animation:none}html.sw::view-transition-new(root){animation:cr .85s cubic-bezier(.6,0,.2,1)}@keyframes cr{from{clip-path:circle(0 at var(--x) var(--y))}to{clip-path:circle(150vmax at var(--x) var(--y))}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after,::view-transition-group(*){animation:none!important;transition:none!important}}
+.calm *,.calm *::before,.calm *::after{animation:none!important;transition:none!important}.soft .cl{animation:none}
 
 /* the menu: Top Island's own shapes and motion (island.js moves them) */
 #isl{position:fixed;z-index:20;inset:0 0 auto;height:0;view-transition-name:island}
@@ -236,6 +237,6 @@ body.onpg [data-ed]{outline:2px dashed #fff;outline-offset:2px;border-radius:6px
 <div id="edb"><span>Tap text or photos to change them</span><button class="sb" data-edphone>Phone photo</button><button class="sb p" data-eddone>Done</button></div>
 <div id="msg" role="status"></div>
 <noscript><!--text--><h1>Sajilo Live</h1><p>Stream your game, face camera and overlays from a phone.</p><!--/text--></noscript>
-<script src="/app/icons.js?v=2"></script><script src="/lib/three.min.js?v=2"></script><script src="/app/scenes.js?v=2"></script><script src="/app/seed.js?v=2"></script><script src="/app/api.js?v=2"></script><script src="/app/data.js?v=2"></script><script src="/app/lang.js?v=2"></script><script src="/app/island.js?v=2"></script><script src="/app/bubbles.js?v=2"></script><script src="/app/site.js?v=2"></script><script src="/app/term.js?v=2"></script><script src="/app/admin.js?v=2"></script>
+<script src="/app/icons.js?v=3"></script><script src="/lib/three.min.js?v=3"></script><script src="/app/scenes.js?v=3"></script><script src="/app/seed.js?v=3"></script><script src="/app/api.js?v=3"></script><script src="/app/data.js?v=3"></script><script src="/app/lang.js?v=3"></script><script src="/app/island.js?v=3"></script><script src="/app/bubbles.js?v=3"></script><script src="/app/site.js?v=3"></script><script src="/app/term.js?v=3"></script><script src="/app/admin.js?v=3"></script>
 </body>
 </html>
