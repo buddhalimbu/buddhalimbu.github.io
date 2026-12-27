@@ -64,6 +64,9 @@ main,#end{position:relative;overflow-x:clip}.w{max-width:1240px;margin:auto;padd
 .lsx{display:grid}.lsx button{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 10px;border-radius:14px;font-weight:500;overflow:hidden}.lsx button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.lsx .on{background:#16242c}.lsx .i{color:var(--c5)}.lsx em{font-style:normal;margin-inline-start:auto;color:var(--c6);font-size:15px}
 .ax{display:grid;grid-template-columns:86px 1fr;gap:16px;align-items:center}.ax>img{width:86px;height:128px;object-fit:cover;object-position:50% 0;border-radius:18px}.ax b{font-size:21px;letter-spacing:-.02em}.ax p{font-size:15px;line-height:1.35;color:#c4d7e2;margin:4px 0 12px}.ax .go{background:var(--c5);color:var(--c1);min-height:44px;font-size:16px;padding:0 18px}.ax .soon{min-height:44px;color:var(--c6)}
 .f-sq{display:grid;place-items:center}.f-sq svg{width:58%;fill:none;stroke-width:4.500;stroke-linecap:round;stroke-linejoin:round}.f-sq circle{stroke:var(--c5);stroke-dasharray:1;animation:dr .45s .28s cubic-bezier(.4,0,.2,1) both}.f-sq path{stroke:#fff;stroke-dasharray:1;animation:dr .3s .66s cubic-bezier(.3,0,.2,1) both}@keyframes pop{from{transform:scale(0)}}@keyframes dr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+/* ---- post pictures: one picture shows in full, galleries stay flat ---- */
+.cib .body figure.wide .fw img{display:block;width:auto;max-width:100%;height:auto;max-height:min(86svh,820px);margin-inline:auto;object-fit:contain;transform:none}.cib figure:not(:has(.gal)) .fw{overflow:visible}
+.cib .gal{grid-auto-columns:min(72%,400px)}.cib .gal img{transform:none!important}@media(max-width:760px){.cib .gal{grid-auto-columns:86%!important;padding-inline:7%!important}}
 </style>
 </head>
 <body>
