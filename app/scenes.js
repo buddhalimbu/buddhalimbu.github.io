@@ -29,6 +29,8 @@ let AT=[];/* one screen texture for each app */
 const setApps=apps=>{AT=apps.map(a=>a.shot||a.img?mockTex(a.shot||a.img):icon(a.c,a.name));A.cols=apps.map(a=>a.c)};
 const label=(txt,px,col,w=1,pill)=>new T.Sprite(new T.SpriteMaterial({map:canvasTex(256,128,(x)=>{if(pill){x.fillStyle='#98D5EE';x.beginPath();x.roundRect(68,16,120,96,48);x.fill()}x.fillStyle=col;x.font=`${w?600:500} ${px}px Geist,Mukta,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(txt,128,66)}),transparent:true,depthTest:false}));
 
+/* laptop Home page: the phone stands between the name and the photo, never on the name */
+const HX=()=>{const F=Math.min(W*.115,H*.184),hw=Math.max(610,H*.72),nm=Math.max(44,W/2-hw)+F*2.6,pw=H*.235,man=W-Math.max(0,W/2-hw-60)-Math.min(H*.474,W*.334);return Math.max(nm+pw*.5+26,man-pw*.5)/W};
 /* ---------------- Studio: one 3D phone that travels through the page ---------------- */
 const A=(()=>{const s=new T.Scene,cam=new T.PerspectiveCamera(30,1,.1,60);cam.position.z=8;const o={s,cam,cols:[]};all.push(o);
  const g=new T.Group,ph=phone();g.add(ph);s.add(g);
@@ -53,7 +55,7 @@ const A=(()=>{const s=new T.Scene,cam=new T.PerspectiveCamera(30,1,.1,60);cam.po
  const black=canvasTex(8,16,(x,w,h)=>{x.fillStyle='#04202E';x.fillRect(0,0,w,h)});
  o.update=(t,k,mx,my,n)=>{/* k: hero 0..1, apps 0..n-1, enter 0..1 (apps to graph), graph 0..1, out */
   const N=W<761,vh=4.287,vw=vh*W/H,at=(fx,fy)=>[(fx-.5)*vw,(.5-fy)*vh];
-  const big=Math.min(1.35,vw*.55),pose=[N?{p:[.25,.76],s:Math.min(.84,vw*.36),q:Q(-.12,.62,.2)}:{p:[.47,.62],s:1.08,q:Q(-.14,.58,.18)},N?{p:[.5,.405],s:Math.min(1.15,vh*.51/PH),q:Q(0,-.42,.03)}:{p:[.73,.5],s:1.5,q:Q(.02,-.44,.04)},N?{p:[.5,.66],s:vw*.88/PH,q:flat(1)}:{p:[.665,.75],s:Math.min(1.62,vw*.46/PH),q:flat(0)}];if(k.graph>0||k.enter>0)pose[2].q=new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),N?-1.02:-1.08).multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),Math.PI/2+(k.turn||0)));
+  const big=Math.min(1.35,vw*.55),pose=[N?{p:[.25,.76],s:Math.min(.84,vw*.36),q:Q(-.12,.62,.2)}:W<980?{p:[.47,.62],s:1.08,q:Q(-.14,.58,.18)}:{p:[HX(),.69],s:.94,q:Q(-.12,.5,.13)},N?{p:[.5,.405],s:Math.min(1.15,vh*.51/PH),q:Q(0,-.42,.03)}:{p:[.73,.5],s:1.5,q:Q(.02,-.44,.04)},N?{p:[.5,.66],s:vw*.88/PH,q:flat(1)}:{p:[.665,.75],s:Math.min(1.62,vw*.46/PH),q:flat(0)}];if(k.graph>0||k.enter>0)pose[2].q=new T.Quaternion().setFromAxisAngle(new T.Vector3(1,0,0),N?-1.02:-1.08).multiply(new T.Quaternion().setFromAxisAngle(new T.Vector3(0,0,1),Math.PI/2+(k.turn||0)));
   const h=ease(k.hero),e=ease(k.enter),a=pose[0],b=pose[1],c=pose[2],P=[0,1].map(i=>mix(mix(at(...a.p)[i],at(...b.p)[i],h),at(...c.p)[i],e)),S=mix(mix(a.s,b.s,h),c.s,e);
   g.position.set(P[0],P[1]+k.out*vh+Math.sin(t*1.1)*.03*(1-e),0);g.scale.setScalar(S);
   const st=Math.floor(k.apps),fr=k.apps-st,tw=ease(clamp((fr-.3)/.4)),turn=st+tw;

@@ -1,7 +1,7 @@
 let S=TH.lite?null:SCENES;const V=()=>innerHeight,topOf=e=>e.getBoundingClientRect().top+scrollY;
 let view='home',slug='',sy=0,mx=0,my=0,px=0,py=0,homeY=0,edit=0;try{if(location.pathname!=='/')homeY=+sessionStorage.getItem('hy')||0}catch{}
 const NAV=[['Home','home','hero'],['Apps','phone','apps'],['Projects','grip','graph'],['Blog','blog','blog'],['Terminal','term','term'],['About','user','about'],['Contact','send','foot']];
-$('.pv').innerHTML=ic('left');$('.dnv button:not(.pv)').innerHTML=ic('next');$('#dall').innerHTML=ic('grip')+'All posts';const mode=()=>{const c=document.documentElement.classList;c.toggle('no3',!S);c.toggle('ne',ne());document.documentElement.lang=ne()?'ne':'en';ne()?trAll(document.body):unTr()};mode();const LT=k=>ne()&&D.ne[k]||D.look[k]||'',whatOf=a=>ne()&&a.wn||a.what;
+$('.pv').innerHTML=ic('left');$('.dnv button:not(.pv)').innerHTML=ic('next');$('#dall').innerHTML=ic('grip')+'All posts';if($('.hb')){const[a,b]=$$('.hb button');a.innerHTML=ic('phone')+'<span>See my apps</span>';b.innerHTML=ic('send')+"<span>Let's talk</span>"}const mode=()=>{const c=document.documentElement.classList;c.toggle('no3',!S);c.toggle('ne',ne());document.documentElement.lang=ne()?'ne':'en';ne()?trAll(document.body):unTr()};mode();const LT=k=>ne()&&D.ne[k]||D.look[k]||'',whatOf=a=>ne()&&a.wn||a.what;
 
 const setPic=(im,k,alt)=>{im.src=CUTS[k]||k;im.classList.toggle('raw',!CUTS[k]);im.alt=alt};
 const FI=[['code','var(--c1)','var(--c6)',6,16,1],['phone','var(--c7)','var(--c3)',80,24,0],['camera','var(--c5)','var(--c1)',2,48,0],['youtube','#fff','#f00',84,54,1],['mountain','var(--c2)','var(--c7)',12,76,1],['spark','var(--c6)','var(--c2)',76,82,0]];
