@@ -34,7 +34,7 @@ const full=0,draw=(t,dt)=>{if(!W||Math.abs(cv.clientWidth-W)>1||Math.abs(cv.clie
  const w=drag||performance.now()<held?tr('Let go to come back to now'):tr('Slide to see day and night');if($('#skN').textContent!==w)$('#skN').textContent=w;$('#skR').value=h};
 const rg=$('#skR');rg.addEventListener('input',()=>{hr.t=+rg.value;hr.v=mix(hr.v,hr.t,.6);drag=1;held=performance.now()+2600;wake()});const end=()=>{if(drag){drag=null;held=performance.now()+1500}};for(const e of['change','pointerup','pointercancel','touchend'])rg.addEventListener(e,end);
 /* it only draws while it is on the screen */
-let on=0,raf=0,last=0;const isLand=()=>D.look.fs==='land'&&!!$('#land'),shown=()=>!isLand()&&D.look.fb!=='simple'&&view!=='admin';
+let on=0,raf=0,last=0;const isLand=()=>['land','pen'].includes(D.look.fs)&&!!$('#land'),shown=()=>!isLand()&&D.look.fb!=='simple'&&view!=='admin';
 const loop=n=>{raf=0;if(!on||!shown())return;const gap=n-last;if(gap>=24||!last){last=n;try{draw(calm?0:n/1000,calm&&!drag?1:Math.min(.05,gap/1000))}catch(e){console.error(e);return}}if(calm&&!drag&&performance.now()>held){setTimeout(wake,15000);return}raf=requestAnimationFrame(loop)};
 const wake=()=>{if(!raf)raf=requestAnimationFrame(loop)};
 new IntersectionObserver(x=>{on=x[0].isIntersecting;if(on){if(!calm&&!last)hr.v=nepal()-7;wake()}}).observe(sec);

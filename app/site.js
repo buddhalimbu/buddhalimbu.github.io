@@ -117,13 +117,20 @@ const deckTo=i=>{const s=$('#blog'),n=$$('.dc,.pt0').length;i=clamp(i,0,n-1);scr
 
 /* ---------- footer: mountains, bubbles or keyboard ---------- */
 /* the footer design in use; an older saved page has no hills, so it keeps the bubbles */
-const FT=()=>D.look.fs==='land'&&!$('#land')?'balls':D.look.fs;
-const landSet=()=>{const e=$('#land');if(!e)return;const on=FT()==='land';e.hidden=!on;$('#keys').hidden=on;if(!on)return;
+const FT=()=>{const f=D.look.fs==='pen'&&!$('#pn')?'land':D.look.fs;return f==='land'&&!$('#land')?'balls':f};
+/* the pen line footer: the first link is the big line, Ko-fi goes under Support me, the others are icons */
+const penSet=()=>{const e=$('#pn');if(!e)return;const on=FT()==='pen';e.hidden=!on;if(!on)return;const L=D.links.map((l,i)=>({...l,x:i,u:okUrl(l.u)?l.u:'/'})),b=L[0],ne=TH.lang==='ne',G=(t,h,c='')=>h?`<div><small>${t}</small><div class="pn-l ${c}">${h}</div></div>`:'';
+ $('#pnA').textContent=ne&&b?b.n+' मा ':'';$('#pnB').textContent=!ne&&b?' on '+b.n:'';const a=$('#pnT');a.hidden=!b;if(b){a.href=b.u;a.firstElementChild.textContent=b.h||b.n;a.style.setProperty('--n',Math.max(8,(b.h||b.n).length))}
+ $('#pnC').innerHTML=G('Follow me',L.filter(l=>l.i!=='kofi').map(l=>`<a href="${esc(l.u)}" data-li="${l.x}" aria-label="${esc(l.n)} ${esc(l.h)}">${ic(l.i)}</a>`).join(''),'ics')+G('My apps',D.apps.filter(a=>a.on&&okUrl(a.url)).slice(0,3).map(a=>`<a href="${esc(a.url)}" data-ai="${esc(a.id)}">${esc(a.name)}</a>`).join(''))+G('Support me',L.filter(l=>l.i==='kofi').map(l=>`<a href="${esc(l.u)}" data-li="${l.x}">${esc(l.h||l.n)}</a>`).join(''));
+ $('#pnM').innerHTML=pageBtns()};
+if($('#pn'))new IntersectionObserver(x=>{if(x[0].isIntersecting)$('#pn').classList.toggle('pn-in',!calm);else if(x[0].boundingClientRect.top>0)$('#pn').classList.remove('pn-in')},{threshold:.25}).observe($('#pn'));
+const pageBtns=()=>navs().filter(n=>!['hero','graph','foot'].includes(n[2])).map(n=>`<button data-nav="${n[2]}">${n[0]}</button>`).join('')+(D.look.themes?'<button data-act="theme">Theme</button>':'');
+const landSet=()=>{const e=$('#land');if(!e)return;const on=FT()==='land';e.hidden=!on;$('#keys').hidden=on||FT()==='pen';if(!on)return;
  $('#laL').innerHTML=D.links.map(l=>`<a href="${esc(okUrl(l.u)?l.u:'/')}" aria-label="${esc(l.n)} ${esc(l.h)}">${ic(l.i)}</a>`).join('');$('#laN').textContent=(D.look.n1+' '+D.look.n2).trim();
- $('#laM').innerHTML=navs().filter(n=>!['hero','graph','foot'].includes(n[2])).map(n=>`<button data-nav="${n[2]}">${n[0]}</button>`).join('')+(D.look.themes?'<button data-act="theme">Theme</button>':'')};
+ $('#laM').innerHTML=pageBtns()};
 if($('#land'))new IntersectionObserver(x=>$('#land').classList.toggle('la-in',x[0].isIntersecting||calm),{threshold:.12}).observe($('#land'));
 const flat=()=>FT()==='balls'&&(!S||innerWidth<761),FS=()=>flat()?BUB:S&&S[FT()]||S?.keys;
-const keysSet=()=>{const h=$('#keys'),P=pal(),st=FT(),mob=innerWidth<761,e=$('#end'),L=[...D.links.map(l=>({svg:ic(l.i),name:l.n,sub:l.h,u:okUrl(l.u)?l.u:'/'})),...(D.look.themes?[{svg:ic('theme'),name:tr('Theme'),sub:tr('Change the colours'),act:'theme'}]:[])],sh=[5,4,6,4,6,5];['land','hills','balls','keys'].forEach(k=>e.classList.toggle('fx-'+k,k===st));e.classList.toggle('b2d',flat()||st==='land');landSet();if(st==='land'){h.innerHTML='';return}let rows=[];
+const keysSet=()=>{const h=$('#keys'),P=pal(),st=FT(),mob=innerWidth<761,e=$('#end'),L=[...D.links.map(l=>({svg:ic(l.i),name:l.n,sub:l.h,u:okUrl(l.u)?l.u:'/'})),...(D.look.themes?[{svg:ic('theme'),name:tr('Theme'),sub:tr('Change the colours'),act:'theme'}]:[])],sh=[5,4,6,4,6,5];['land','hills','balls','keys'].forEach(k=>e.classList.toggle('fx-'+k,k===st||k==='land'&&st==='pen'));e.classList.toggle('b2d',flat()||st==='land'||st==='pen');landSet();penSet();if(st==='land'||st==='pen'){h.innerHTML='';return}let rows=[];
  L.forEach((k,i)=>{k.c=st==='balls'?P[[6,5,4,6,5,4][i%6]]:P[sh[i%6]];k.ink=ink(k.c)});
  if(st==='keys'){const per=mob?2:3,cols=mob?6:12;for(let i=0;i<L.length;i+=per)rows.push(L.slice(i,i+per));rows.forEach(r=>r.forEach(k=>k.w=cols/r.length));const N=[...navs().filter(n=>n[2]!=='term').slice(0,5).map(n=>({svg:ic(n[1]),lab:n[0],nav:n[2]})),{svg:ic('up'),lab:'Back to top',top:1}];N.forEach(k=>{k.w=cols/N.length;k.c=k.top?P[4]:P[1];k.ink=ink(k.c)});rows.push(N)}else rows=[L];
  h.innerHTML=`<div class="tk0" aria-hidden="true">${esc(LT('talk'))}</div>`+rows.flat().map((k,i)=>k.u?`<a href="${esc(k.u)}" data-key="${i}" draggable="false">${esc(k.name)} ${esc(k.sub)}</a>`:`<button data-key="${i}" ${k.act?'data-act="theme"':k.top?'data-top':`data-nav="${k.nav}"`}>${esc(k.name||k.lab)}</button>`).join('');h.style.height='';if(flat())BUB.set(L,P,h);else if(S){if(st==='keys'){S.keys.set(rows,P,mob?6:12);h.style.height=h.offsetWidth*S.keys.ratio()+'px'}else S[st].set(L,P)}};
@@ -159,7 +166,7 @@ const hud=k=>{const h=$('.hud');h.classList.toggle('on',k.sel>=0);if(hud.s===k.s
 let last=0;const loop=now=>{watch(now-last);const dt=Math.min(60,now-last);last=now;const f=calm?1:1-Math.pow(.0035,dt/1000);sy+=(scrollY-sy)*Math.min(1,f*2.2);if(Math.abs(scrollY-sy)<.4)sy=scrollY;mx+=(px-mx)*f;my+=(py-my)*f;requestAnimationFrame(loop);try{frame(calm?0:now/1000);loop.bad=0}catch(e){if(!loop.bad)console.error(e);loop.bad=(loop.bad||0)+1;if(loop.bad===3&&S)setLite(1,1)}};
 let rw=innerWidth,rh=innerHeight;const vhSet=()=>document.documentElement.style.setProperty('--sh',innerHeight+'px');vhSet();addEventListener('resize',()=>{vhSet();if(innerWidth!==rw||Math.abs(innerHeight-rh)>4){const wide0=innerWidth!==rw;rw=innerWidth;rh=innerHeight;S?.size();if(wide0){keysSet();ISL.layout()}deck.i=-1}});
 document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
- if(edit&&(b=q('[data-ph],[data-ed],#hero a,#blist a,#keys a,#land a,.go'))){e.preventDefault();if(b.dataset.ph)pickPic(0,s=>{D.look[b.dataset.ph]=s[0];store();paint();edMode()},1);return}
+ if(edit&&(b=q('[data-ph],[data-ed],#hero a,#blist a,#keys a,#land a,#pn a,.go'))){e.preventDefault();if(b.dataset.ph)pickPic(0,s=>{D.look[b.dataset.ph]=s[0];store();paint();edMode()},1);return}
  if(b=q('[data-act]')){const a=b.dataset.act;if(a==='home')go('home');else if(a==='theme'){if(view==='home'&&!$('#themes').hidden)goto('themes',1);else setTimeout(()=>ISL.expand('nav'),0)}else copyLink()}
  else if(q('[data-lang]'))setTheme({lang:ne()?'en':'ne'},e.clientX||undefined,e.clientY||undefined);
  else if(q('[data-lite]'))setLite(!!S);
