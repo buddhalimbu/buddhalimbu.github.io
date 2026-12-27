@@ -7,7 +7,7 @@ const head=({t,d,u,im,type='website',ld,no})=>`<title>${e(t)}</title>
 <meta name="description" content="${e(d)}">
 ${u===SITE?`<meta name="keywords" content="${e(D.seo.k)}">\n${D.seo.g?`<meta name="google-site-verification" content="${e(D.seo.g)}">\n`:''}${D.seo.b?`<meta name="msvalidate.01" content="${e(D.seo.b)}">\n`:''}`:''}<meta name="author" content="${e(name)}">
 <meta name="robots" content="${no?'noindex':'index, follow, max-image-preview:large, max-snippet:-1'}">
-<meta name="theme-color" content="${e(D.look.pal[4])}">
+<meta name="theme-color" content="${D.look.clr==='themes'?e(D.look.pal[4]):'#ffffff'}">
 <link rel="canonical" href="${e(u)}">
 <meta property="og:type" content="${type}">
 <meta property="og:site_name" content="${e(name)}">
