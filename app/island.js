@@ -28,8 +28,8 @@ class Isle{constructor(host){this.el=document.createElement('div');this.el.class
 const ISL=(()=>{const host=$('#isl'),bl=[new Isle(host),new Isle(host),new Isle(host)];let [m,o,t]=bl,first='nav',open=false,quick=null,info=null,wasSq=false,list=[],run=false,last=0,tm=0,sig='';
  const frame=now=>{const dt=last?Math.min(.034,(now-last)/1000):1/120;last=now;let mv=false;for(const b of bl)if(b.step(dt))mv=true;if(mv)requestAnimationFrame(frame);else run=false};
  const go=()=>{if(calm){bl.forEach(b=>b.jump());return}if(!run){run=true;last=0;requestAnimationFrame(frame)}};
- const layout=()=>{const W=innerWidth,wide=W>860,PH=wide?50:44,TOP=wide?16:10,compact=wide?Math.min(W-60,790):Math.min(W*.78,350),big=Math.min(W*.93,wide?470:480);
-  const its=[...list],i=Math.max(0,its.findIndex(x=>x.k===first)),seq=[...its.slice(i),...its.slice(0,i)],main=seq[0],others=seq.slice(1),B=open&&!quick&&!info,sq=!!quick,left=wasSq&&!sq;wasSq=sq;
+ const layout=()=>{const W=innerWidth,wide=W>860,HD=!!window.HDR?.on,PH=wide?50:44,TOP=HD?84:wide?16:10,compact=HD?120:wide?Math.min(W-60,790):Math.min(W*.78,350),big=Math.min(W*.93,wide?470:480);
+  const its=[...list],i=Math.max(0,its.findIndex(x=>x.k===first)),seq=[...its.slice(i),...its.slice(0,i)],main=seq[0],others=HD?[]:seq.slice(1),B=open&&!quick&&!info,sq=!!quick,left=wasSq&&!sq;wasSq=sq;
   if(!main)return;const side=others[0],third=others.length>1?others[others.length-1]:null,circle=PH+GAP,n=B?(third?1:0):Math.min(others.length,2);
   const mk=quick?'quick':info?'info':main.k,keys=[mk,side?.k,third?.k],before=[m,o,t],R=[null,null,null];
   for(let j=0;j<3;j++)R[j]=before.find(b=>b.shown&&b.key&&b.key===keys[j]&&!R.includes(b))||null;for(let j=0;j<3;j++)if(!R[j]){const free=before.filter(b=>!R.includes(b));R[j]=free.includes(before[j])&&!keys.includes(before[j].key)?before[j]:free.find(b=>!b.shown)||free[0]}
@@ -42,7 +42,7 @@ const ISL=(()=>{const host=$('#isl'),bl=[new Isle(host),new Isle(host),new Isle(
   const pr=B?(side?at(pw(side),shift):at(120,0)):r,ca=l=>({x:l?pr.x-circle:pr.x+pr.w+GAP,y:TOP,w:PH,h:PH}),end=l=>{const q=sq||left?PH/2:0;return{x:l?pr.x+q:pr.x+pr.w-PH-q,y:TOP,w:PH,h:PH}};
   const place=(b,it,pill,l)=>{if(!it){b.leave(pill?pr:end(l),PH/2);return}if(!b.shown){const f=pill?pr:end(l),q=PH*.3;b.spawn({x:f.x+f.w/2-q,y:f.y+f.h/2-q,w:2*q,h:2*q},q)}b.face(it.k+(pill?it.v:it.mv??it.v),pill?'pill':'mini',pill?it.pill():it.mini(),pill?pr.w:PH,PH);b.key=it.k;b.go(pill?pr:ca(l),PH/2)};
   place(o,side,B,false);place(t,third,false,!B);(B?[m,t,o]:[t,o,m]).forEach((b,j)=>b.el.style.zIndex=j+1);
-  host.classList.toggle('open',B);go()};
+  host.classList.toggle('open',B);host.classList.toggle('hq',HD&&!B&&!quick&&!info);go()};
  const api={get open(){return open},get main(){return first},
   set(items){list=items;if(!list.some(x=>x.k===first)){first=list[0].k;open=false}const s=list.map(x=>x.k+x.v+(x.mv??'')+(x.bv||'')).join('|');if(s!==sig){sig=s;layout()}api.tick()},
   tick(){},layout,
