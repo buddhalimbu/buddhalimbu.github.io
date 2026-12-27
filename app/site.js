@@ -185,7 +185,9 @@ document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
 addEventListener('keydown',e=>{if(e.key==='Escape')ISL.close()});
 const copyLink=()=>(navigator.clipboard?.writeText(location.href)||Promise.reject()).then(()=>ISL.square(tick),()=>ISL.info(ic('copy'),'Copy the address from the box'));
 /* fast mode: no 3D. It turns on by itself when a phone can't draw smoothly. */
-const setLite=(v,auto)=>{TH.lite=v?1:0;try{localStorage.setItem(TK,JSON.stringify(TH))}catch{}S=v?null:SCENES;const g=$('#gl');g.hidden=!S;const y0=scrollY;mode();paint();if(S){S.R.clear();S.size()}if(view==='post'){keysSet()}scrollTo({top:y0,behavior:'instant'});sy=y0;setTimeout(()=>ISL.info(ic('bolt'),auto?'Fast mode is on for this device':v?'Fast mode is on':'Full 3D is on'),200)};
+/* remembers which section you are looking at, because the sections can change height */
+const placeOf=()=>{const v=V()*.5;let k=null;for(const n of NAV){const e=$('#'+n[2]);if(!e||e.hidden)continue;const r=e.getBoundingClientRect();if(r.height&&r.top<=v)k=e}if(!k)return()=>{};const r=k.getBoundingClientRect(),f=(v-r.top)/r.height;return()=>{const q=k.getBoundingClientRect();scrollTo({top:Math.max(0,q.top+scrollY+f*q.height-v),behavior:'instant'})}};
+const setLite=(v,auto)=>{TH.lite=v?1:0;try{localStorage.setItem(TK,JSON.stringify(TH))}catch{}S=v?null:SCENES;const g=$('#gl');g.hidden=!S;const y0=scrollY,home=view==='home'?placeOf():null;mode();paint();if(S){S.R.clear();S.size()}if(view==='post'){keysSet()}if(home)home();else scrollTo({top:y0,behavior:'instant'});sy=scrollY;setTimeout(()=>ISL.info(ic('bolt'),auto?'Fast mode is on for this device':v?'Fast mode is on':'Full 3D is on'),200)};
 const pace={n:0,s:0};const watch=dt=>{if(!S||TH.lite!=null||document.hidden||calm)return;if(dt>4&&dt<400){pace.n++;pace.s+=dt}if(pace.n===30&&!pace.w){pace.w=1;pace.n=pace.s=0}if(pace.n>=90){if(pace.s/pace.n>48&&S.lite.pr>1){S.lite.pr=1;S.size();pace.w=0;pace.n=pace.s=0}else if(pace.s/pace.n>48)setLite(1,1);else pace.n=pace.s=0}};
 
 /* ---------- editing on the page ---------- */
