@@ -5,12 +5,20 @@ $('.pv').innerHTML=ic('left');$('.dnv button:not(.pv)').innerHTML=ic('next');$('
 
 const setPic=(im,k,alt)=>{im.src=CUTS[k]||k;im.classList.toggle('raw',!CUTS[k]);im.alt=alt};
 const FI=[['code','var(--c1)','var(--c6)',6,16,1],['phone','var(--c7)','var(--c3)',80,24,0],['camera','var(--c5)','var(--c1)',2,48,0],['youtube','#fff','#f00',84,54,1],['mountain','var(--c2)','var(--c7)',12,76,1],['spark','var(--c6)','var(--c2)',76,82,0]];
+/* blog as picture cards: 1, 2 or 3 in a row, with a button that adds the next posts */
+let bShown=0;const GRID=()=>D.look.bs==='grid',bCols=()=>matchMedia('(min-width:980px)').matches?3:matchMedia('(min-width:620px)').matches?2:1,bStep=()=>bCols()===3?6:4;
+const gCard=(p,n=-1)=>`<a class="bg-card ${n>=0?'bg-new':''}" style="--n:${n}" href="/blog/${p.s}/" draggable="false">${cov(p)}<h3>${esc(p.t)}</h3><span class="bg-d">${esc(p.d)}</span></a>`;
+const gMore=()=>{const L=live(),left=L.length-bShown;$('#bmore').innerHTML=!GRID()||L.length<=bStep()?'':left>0?`<button class="bg-more" data-bmore><span class="bg-th" aria-hidden="true">${L.slice(bShown,bShown+3).map(p=>cov(p)).join('')}</span><span class="bg-tx"><b>More posts</b><span>${left} more to read</span></span>${ic('cd')}</button>`:`<button class="bg-less" data-bmore>Show less${ic('cu')}</button>`};
+const gridPaint=()=>{const s=$('#blog'),g=GRID();s.classList.toggle('gd',g);if(!g){gMore();return}const L=live();s.style.height='';bShown=Math.min(L.length,Math.max(bShown,bStep()));s.classList.toggle('two',L.length<=2||L.length===4);$('#blist').innerHTML=L.slice(0,bShown).map(p=>gCard(p)).join('')||'<p>No posts yet.</p>';gMore()};
+const gridMore=()=>{const L=live();if(bShown<L.length){const f=bShown;bShown=Math.min(L.length,bShown+bStep());$('#blist').insertAdjacentHTML('beforeend',L.slice(f,bShown).map(gCard).join(''));gMore();$$('#blist .bg-card')[f]?.focus({preventScroll:true})}else{bShown=0;gridPaint();goto('blog',1)}};
+{let c=bCols();addEventListener('resize',()=>{const n=bCols();if(n!==c){c=n;if(GRID()){bShown=0;gridPaint()}}})}
 const paint=()=>{const L=D.look;setPic($('#hero .me'),L.hero,'Buddha Limbu');pals();mode();$$('[data-ed]').forEach(e=>e.textContent=LT(e.dataset.ed));{const h=$('#hp');h.innerHTML=`<img src="${esc(L.phone)}" alt="">`;$('#b2').innerHTML=D.years.map((y,i)=>`<div><b>${y[1]}</b><i style="height:${y[1]/Math.max(1,...D.years.map(z=>z[1]))*78}%"></i><span>${y[0]}</span></div>`).join('')}$('#fname').textContent=(L.n1+' '+L.n2).trim();$('#fig')&&0;['graph','blog','term','themes','about'].forEach(k=>$('#'+k).hidden=!!L.hide[k]||k==='about'&&view==='post');window.tmPaint?.();window.skyPaint?.();$('#yc').innerHTML=D.years.map((y,i)=>`<button data-yr="${i}">${y[0]}</button>`).join('');
  $('#apps').style.height=D.apps.length*105+20+'svh';
  $('#asteps').innerHTML=D.apps.map((a,i)=>`<div class="astep ${ink(SHADE[i%6])==='#ffffff'?'lt':''}"><h3>${esc(a.name)}</h3><p>${esc(whatOf(a))}</p>${a.file?`<span class="meta">Version ${esc(a.ver)}, ${a.size} MB</span>`:''}<div class="ab">${act(a)}<a class="go gh" href="/apps/${a.id}/">${ic('info')}Details</a></div>${pict(a)?`<img class="a3" ${mki(pict(a))} alt="">`:''}</div>`).join('');
  const Q=live().slice(0,6);$('#blog').style.height=(Q.length?Q.length*72+58:100)+'svh';
  $('#blist').innerHTML=Q.map((p,i)=>`<a class="dc" href="/blog/${p.s}/" data-di="${i}" aria-label="${esc(p.t)}" draggable="false"><span class="kd">${ic(kind(p)[1])}${kind(p)[0]}</span>${cov(p)}</a>`).join('');
  const PO=D.look.bs==='posters';$('#blog').classList.toggle('po',PO);if(PO)$('#blist').innerHTML=Q.map((p,i)=>`<a class="pt0" href="/blog/${p.s}/" data-di="${i}" aria-label="${esc(p.t)}" draggable="false">${cov(p)}<span class="vt">${esc(p.t)}</span><span class="in"><span class="kd">${ic(kind(p)[1])}${kind(p)[0]}</span><b>${esc(p.t)}</b><span class="mt"><span>${ic('calendar')}${p.d}</span><span>${ic('clock')}${mins(p)}</span></span></span></a>`).join('');
+ gridPaint();
  $('#dts').innerHTML=Q.map(p=>`<div class="dt"><h3>${esc(p.t)}</h3><div class="mt"><span>${ic('calendar')}${p.d}</span><span>${ic('clock')}${mins(p)}</span></div><a class="go" href="/blog/${p.s}/">${ic('book')}Read post</a></div>`).join('')||'<p>No posts yet.</p>';
  $('#gw').innerHTML=Q.map(p=>{const im=p.cover||p.b.find(b=>b.src?.length)?.src[0]||(app(p.a)&&pict(app(p.a)));return`<i style="${im?`background-image:url('${esc(im)}')`:'background:var(--c5)'}"></i>`}).join('');
  $('#seg').innerHTML=[['sun','Light',0],['moon','Dark',1]].map(([i,n,v])=>`<button data-dark="${v}" class="${+dark()===v?'on':''}" aria-pressed="${+dark()===v}">${ic(i)}${n}</button>`).join('');
@@ -103,7 +111,7 @@ const deck=()=>{const s=$('#blog');if(D.look.bs==='posters')return posters(s);co
 const posters=s=>{const C=$$('.pt0'),n=C.length;if(!n||s.hidden)return;const r=s.getBoundingClientRect(),v=V();if(r.top>v||r.bottom<0)return;const pr=clamp((sy-topOf(s))/Math.max(1,s.offsetHeight-v))*(n-1),st=Math.floor(pr),p=st+ease(clamp((pr-st-.15)/.7)),en=ease(clamp((v-r.top)/v)),mob=innerWidth<761,B=mob?C[0].parentElement.clientHeight:0,thin=mob?70/Math.max(120,B-78*(n-1)):.17;deck.i=Math.round(p);
  C.forEach((e,j)=>{const o=clamp(1-Math.abs(j-p));e.style.flexGrow=mix(thin,1,o);e.style.setProperty('--o',o);e.style.setProperty('--t',clamp((o-.55)/.4));e.style.setProperty('--sc',mix(1.34,1.05,o));e.style.transform=`translateY(${(1-en)*(90+j*70)}px)`});if(deck.n!==n){deck.n=n;$$('#gw i').forEach((e,j)=>e.classList.toggle('on',j===0));}};
 const deckTo=i=>{const s=$('#blog'),n=$$('.dc,.pt0').length;i=clamp(i,0,n-1);scrollTo({top:topOf(s)+(s.offsetHeight-V())*(n>1?i/(n-1):0)+(i?0:3),behavior:calm?'instant':'smooth'})};
-{let d=null;const k=$('#blist');k.addEventListener('pointerdown',e=>d={x:e.clientX,y:e.clientY});k.addEventListener('pointerup',e=>{if(!d)return;const x=e.clientX-d.x;d.s=Math.abs(x)>45&&Math.abs(x)>Math.abs(e.clientY-d.y);if(d.s)deckTo((deck.i||0)+(x<0?1:-1))});k.addEventListener('click',e=>{const c=e.target.closest('.dc,.pt0');if(d?.s){e.preventDefault();d=null;return}if(c&&+c.dataset.di!==deck.i){e.preventDefault();deckTo(+c.dataset.di)}})}
+{let d=null;const k=$('#blist');k.addEventListener('pointerdown',e=>{if(!GRID())d={x:e.clientX,y:e.clientY}});k.addEventListener('pointerup',e=>{if(!d)return;const x=e.clientX-d.x;d.s=Math.abs(x)>45&&Math.abs(x)>Math.abs(e.clientY-d.y);if(d.s)deckTo((deck.i||0)+(x<0?1:-1))});k.addEventListener('click',e=>{if(GRID())return;const c=e.target.closest('.dc,.pt0');if(d?.s){e.preventDefault();d=null;return}if(c&&+c.dataset.di!==deck.i){e.preventDefault();deckTo(+c.dataset.di)}})}
 
 /* ---------- footer: mountains, bubbles or keyboard ---------- */
 const flat=()=>D.look.fs==='balls'&&(!S||innerWidth<761),FS=()=>flat()?BUB:S&&S[D.look.fs]||S?.keys;
@@ -150,7 +158,7 @@ document.addEventListener('click',e=>{const q=s=>e.target.closest(s);let b;
  else if(q('[data-still]')){TH.still=calm?0:1;try{localStorage.setItem(TK,JSON.stringify(TH))}catch{}location.reload()}
  else if(b=q('[data-theme]'))setTheme({id:b.dataset.theme},e.clientX||undefined,e.clientY||undefined);
  else if(b=q('[data-dark]'))setTheme({dark:b.dataset.dark===''?+!dark():+b.dataset.dark},e.clientX||undefined,e.clientY||undefined);
- else if(b=q('[data-deck]'))deckTo((deck.i||0)+ +b.dataset.deck);
+ else if(q('[data-bmore]'))gridMore();else if(b=q('[data-deck]'))deckTo((deck.i||0)+ +b.dataset.deck);
  else if(b=q('[data-af]')){af=b.dataset.af;arcPage()}
  else if(b=q('[data-sl]'))slide(sIdx+ +b.dataset.sl);
  else if(q('[data-say]'))listen();
