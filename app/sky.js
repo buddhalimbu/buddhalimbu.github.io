@@ -34,11 +34,11 @@ const full=0,draw=(t,dt)=>{if(!W||Math.abs(cv.clientWidth-W)>1||Math.abs(cv.clie
  const w=drag||performance.now()<held?tr('Let go to come back to now'):tr('Slide to see day and night');if($('#skN').textContent!==w)$('#skN').textContent=w;$('#skR').value=h};
 const rg=$('#skR');rg.addEventListener('input',()=>{hr.t=+rg.value;hr.v=mix(hr.v,hr.t,.6);drag=1;held=performance.now()+2600;wake()});const end=()=>{if(drag){drag=null;held=performance.now()+1500}};for(const e of['change','pointerup','pointercancel','touchend'])rg.addEventListener(e,end);
 /* it only draws while it is on the screen */
-let on=0,raf=0,last=0;const shown=()=>D.look.fb!=='simple'&&view!=='admin';
+let on=0,raf=0,last=0;const isLand=()=>D.look.fs==='land'&&!!$('#land'),shown=()=>!isLand()&&D.look.fb!=='simple'&&view!=='admin';
 const loop=n=>{raf=0;if(!on||!shown())return;const gap=n-last;if(gap>=24||!last){last=n;try{draw(calm?0:n/1000,calm&&!drag?1:Math.min(.05,gap/1000))}catch(e){console.error(e);return}}if(calm&&!drag&&performance.now()>held){setTimeout(wake,15000);return}raf=requestAnimationFrame(loop)};
 const wake=()=>{if(!raf)raf=requestAnimationFrame(loop)};
 new IntersectionObserver(x=>{on=x[0].isIntersecting;if(on){if(!calm&&!last)hr.v=nepal()-7;wake()}}).observe(sec);
 addEventListener('resize',()=>{W=0;wake()});
-const paint=()=>{const sky=D.look.fb!=='simple';sec.hidden=!sky;$('#foot .fb').hidden=sky;$('#foot').classList.toggle('jf',sky);$('#skN0').textContent=`${D.look.n1} ${D.look.n2}`;$('#skM').textContent=LT('made');$('#skP').textContent=tr('in Jhapa, Nepal');$('#skL').innerHTML=navs().filter(n=>!['hero','graph','foot'].includes(n[2])).map(n=>`<button data-nav="${n[2]}">${esc(tr(n[0]))}</button>`).join('');W=0;lastInk='';$('#skT').innerHTML='';wake()};
+const paint=()=>{const L=isLand(),sky=!L&&D.look.fb!=='simple';sec.hidden=!sky;$('#foot .fb').hidden=sky||L;$('#foot').classList.toggle('jf',sky||L);if(L)return;$('#skN0').textContent=`${D.look.n1} ${D.look.n2}`;$('#skM').textContent=LT('made');$('#skP').textContent=tr('in Jhapa, Nepal');$('#skL').innerHTML=navs().filter(n=>!['hero','graph','foot'].includes(n[2])).map(n=>`<button data-nav="${n[2]}">${esc(tr(n[0]))}</button>`).join('');W=0;lastInk='';$('#skT').innerHTML='';wake()};
 return{paint}})();
 window.skyPaint=()=>JSKY.paint();JSKY.paint();
