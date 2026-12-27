@@ -24,8 +24,9 @@ const phone=(detail=1)=>{const g=new T.Group,metal=new T.MeshStandardMaterial({c
   [[.507,.42,.26],[-.507,.5,.14],[-.507,.28,.14]].forEach(([x,y,h])=>add(new T.BoxGeometry(.016,h,.034),metal,0,x,y))}
  g.scr=scr;g.back=back;return g};
 const icon=(c,name)=>canvasTex(390,844,(x,w,h)=>{x.fillStyle=c;x.fillRect(0,0,w,h);x.fillStyle='#fff';x.font='700 44px Geist,Mukta,sans-serif';x.textAlign='center';x.fillText(name,w/2,h/2,w-50)});
+const mockTex=u=>{const t=new T.Texture;t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;mock(u).then(i=>{t.image=i;t.needsUpdate=true}).catch(()=>{});return t};
 let AT=[];/* one screen texture for each app */
-const setApps=apps=>{AT=apps.map(a=>a.shot?tex(a.shot):a.img?tex(a.img):icon(a.c,a.name));A.cols=apps.map(a=>a.c)};
+const setApps=apps=>{AT=apps.map(a=>a.shot||a.img?mockTex(a.shot||a.img):icon(a.c,a.name));A.cols=apps.map(a=>a.c)};
 const label=(txt,px,col,w=1,pill)=>new T.Sprite(new T.SpriteMaterial({map:canvasTex(256,128,(x)=>{if(pill){x.fillStyle='#98D5EE';x.beginPath();x.roundRect(68,16,120,96,48);x.fill()}x.fillStyle=col;x.font=`${w?600:500} ${px}px Geist,Mukta,sans-serif`;x.textAlign='center';x.textBaseline='middle';x.fillText(txt,128,66)}),transparent:true,depthTest:false}));
 
 /* ---------------- Studio: one 3D phone that travels through the page ---------------- */
