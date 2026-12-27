@@ -36,6 +36,8 @@ $('#pane').addEventListener('submit',async e=>{const F=e.target;if(F.id!=='gf'&&
 $('#pane').addEventListener('click',async e=>{const g=e.target.closest('[data-g]')?.dataset.g;if(!g)return;if(g==='out'){await(await API.c()).auth.signOut();API.st.user=null;mo='in'}else mo=g;gate()});
 $('#pane').addEventListener('submit',async e=>{if(e.target.id!=='pw')return;e.preventDefault();const f=e.target,{error}=await(await API.c()).auth.updateUser({password:f.p.value});say(error?EM(error):'Password changed');if(!error)f.reset()});
 window.adminPaint=draw;
+/* used by the edit mode on the page */
+window.OWN={addPics,bin,editPost:id=>{E=JSON.parse(JSON.stringify(D.posts[ix(D.posts,id)]));slugEdited=1;tab='posts';keep();go('admin')},newPost:()=>{E={id:'p'+Date.now(),nw:1,t:'',s:'',d:today(),a:'',cover:'',on:0,b:[{k:'p',v:''}]};slugEdited=0;tab='posts';keep();go('admin')},editApp:id=>{A={...app(id)};tab='apps';go('admin')}};
 try{E=JSON.parse(sessionStorage.getItem('ed'));if(E){tab='posts';slugEdited=1}}catch{}
 
 /* picture chooser */
