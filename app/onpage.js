@@ -12,7 +12,7 @@ const bd=(o,t,i='edit')=>{const b=document.createElement('button');b.className='
 const paintB=()=>{$$('.opb,.op-new').forEach(e=>e.remove());if(!edit||view!=='home')return;
  $('#hero').append(bd('pic:hero','Photo'));$('#fig')?.append(bd('pic:last','Photo'));$$('.astep').forEach((e,i)=>{const a=D.apps[i];if(a)$('.ab',e)?.append(bd('app:'+a.id,'Edit app'))});
  if(GRID())$$('#blist .bg-card').forEach(e=>{const s=decodeURIComponent(e.getAttribute('href').split('/')[2]),p=D.posts.find(p=>p.s===s);if(p)e.append(bd('post:'+p.id,'Edit'))});
- const n=document.createElement('button');n.className='op-new';n.dataset.op='newpost';n.innerHTML=ic('plus')+'New post';$('#bmore')?.after(n);if(!$('#land')?.hidden)$('#laL')?.append(bd('links','Edit links'));ub()};
+ const n=document.createElement('button');n.className='op-new';n.dataset.op='newpost';n.innerHTML=ic('plus')+'New post';$('#bmore')?.after(n);if($('#land')&&!$('#land').hidden)$('#laL').append(bd('links','Edit links'));if($('#pn')&&!$('#pn').hidden)$('.ics')?.append(bd('links','Edit links'));ub()};
 /* ---- sheets ---- */
 const sheet=(t,h,save=1)=>{dl.innerHTML=`<div class="op-s"><header><h2>${t}</h2><button class="op-x" data-os="x" aria-label="Close">${ic('x')}</button></header>${h}<p class="op-e" role="alert"></p><div class="op-w">${save?`<button class="op-b p" data-os="save">${ic('check')}Save</button>`:''}</div></div>`;if(!dl.open)dl.showModal()};
 const F=(n,k,v,a='')=>`<label class="op-f">${n}<input id="op-${k}" data-of="${k}" value="${esc(v||'')}" ${a}></label>`,B=(o,i,t,c='')=>`<button class="op-b ${c}" data-os="${o}">${ic(i)}${t}</button>`;
@@ -50,7 +50,7 @@ dl.addEventListener('input',e=>{const f=e.target.dataset.of;if(f&&W)W[f]=e.targe
 dl.addEventListener('change',async e=>{if(!('ou'in e.target.dataset)||!e.target.files[0]||busy)return;busy=1;const l=e.target.closest('label'),T=W;l.firstElementChild.nextSibling.textContent='Uploading';const o=await OWN.addPics(e.target.files);busy=0;if(W!==T)return;if(o[0])setPicU(o[0]);else{draw();err('The picture did not upload. Try again.')}});
 /* ---- taps on the page: this runs before the normal links ---- */
 document.addEventListener('click',e=>{if(!edit||view!=='home'||e.target.closest('dialog,#edb,#isl'))return;const q=s=>e.target.closest(s);let b,k='';
- if(b=q('[data-op]'))k=b.dataset.op;else if(b=q('[data-ph]'))k='pic:'+b.dataset.ph;else if(b=q('#blist .bg-card'))k=$('.opb',b)?.dataset.op;else if(b=q('#laL a'))k='link:'+[...$('#laL').querySelectorAll('a')].indexOf(b);else if(b=q('#keys a'))k='links';else if((b=q('.astep a')))k=$('.opb',b.closest('.astep'))?.dataset.op;
+ if(b=q('[data-op]'))k=b.dataset.op;else if(b=q('[data-ph]'))k='pic:'+b.dataset.ph;else if(b=q('#blist .bg-card'))k=$('.opb',b)?.dataset.op;else if(b=q('#laL a'))k='link:'+[...$('#laL').querySelectorAll('a')].indexOf(b);else if(b=q('#pn [data-li]'))k='link:'+b.dataset.li;else if(b=q('#pn [data-ai]'))k='app:'+b.dataset.ai;else if(b=q('#keys a'))k='links';else if((b=q('.astep a')))k=$('.opb',b.closest('.astep'))?.dataset.op;
  if(!k)return;e.preventDefault();e.stopPropagation();const[a,x]=k.split(':');
  if(a==='pic')start('pic',{v:D.look[x]},x);else if(a==='app')start('app',app(x));else if(a==='post')start('post',D.posts.find(p=>p.id===x));else if(a==='links')start('links');else if(a==='link')start('link',D.links[x],+x);else if(a==='newpost')OWN.newPost()},true);
 document.addEventListener('click',e=>{if(e.target.closest('[data-opundo]'))undo()});
